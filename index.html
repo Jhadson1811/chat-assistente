@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chat com PDF e Phi-3 local</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="app.js" type="module"></script>
+</head>
+<body>
+  <main class="app-shell">
+    <section class="workspace">
+      <header class="topbar">
+        <div>
+          <p>Ollama local + Microsoft Phi-3</p>
+          <h1>Chat com PDF e áudio</h1>
+        </div>
+        <span id="status">Aguardando contexto</span>
+      </header>
+
+      <div class="upload-panel">
+        <label id="uploadBox" class="upload-box">
+          <strong>Enviar PDF ou áudio</strong>
+          <span id="fileName">Selecione um arquivo</span>
+          <small>Arquivos aceitos: PDF, MP3 ou MP4. Arraste e solte aqui ou clique para selecionar.</small>
+          <input id="pdfInput" type="file" accept=".pdf,.mp3,.mp4,application/pdf,audio/mpeg,audio/mp4,video/mp4" />
+        </label>
+        <div class="actions-column">
+          <div class="quick-actions">
+            <button type="button" data-action="summary">Resumo</button>
+            <button type="button" data-action="topics">Topicos</button>
+            <button type="button" data-action="questions">Perguntas</button>
+          </div>
+          <button id="clearButton" type="button">Limpar conversa</button>
+        </div>
+      </div>
+
+      <section id="chatHistory" class="chat-history"></section>
+
+      <form id="chatForm" class="composer">
+        <textarea id="questionInput" placeholder="Digite sua pergunta..." disabled></textarea>
+        <button id="sendButton" type="submit" disabled>Enviar</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

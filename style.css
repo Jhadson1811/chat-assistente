@@ -1,0 +1,182 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f6fb;
+  color: #18202f;
+}
+
+.app-shell {
+  max-width: 1000px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.workspace {
+  min-height: calc(100vh - 48px);
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  background: white;
+  border: 1px solid #dce3ef;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.topbar,
+.upload-panel,
+.composer {
+  padding: 16px 20px;
+  border-bottom: 1px solid #dce3ef;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.topbar p,
+h1 {
+  margin: 0;
+}
+
+#status {
+  white-space: nowrap;
+  color: #2563eb;
+  font-weight: bold;
+  text-align: right;
+}
+
+.upload-panel {
+  display: flex;
+  gap: 12px;
+  align-items: stretch;
+}
+
+.upload-box {
+  flex: 1;
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+  border: 1px dashed #9aa8bf;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.upload-box.drag-over {
+  border-color: #2563eb;
+  background: #eef4ff;
+}
+
+.upload-box input {
+  display: none;
+}
+
+.actions-column {
+  display: grid;
+  gap: 8px;
+}
+
+.quick-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+button {
+  border: 0;
+  border-radius: 8px;
+  padding: 0 18px;
+  font-weight: bold;
+  cursor: pointer;
+  min-height: 44px;
+}
+
+#clearButton,
+.quick-actions button {
+  background: #edf2f7;
+}
+
+.chat-history {
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.message {
+  display: flex;
+}
+
+.message.user {
+  justify-content: flex-end;
+}
+
+.bubble {
+  max-width: 80%;
+  padding: 12px 14px;
+  border-radius: 8px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.assistant .bubble {
+  background: #eef4ff;
+}
+
+.user .bubble {
+  background: #1f2937;
+  color: white;
+}
+
+.composer {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  border-bottom: 0;
+  border-top: 1px solid #dce3ef;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 52px;
+  max-height: 160px;
+  padding: 12px;
+  border: 1px solid #b8c4d8;
+  border-radius: 8px;
+}
+
+#sendButton {
+  background: #2563eb;
+  color: white;
+}
+
+button:disabled,
+textarea:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 700px) {
+  .app-shell {
+    padding: 0;
+  }
+
+  .workspace {
+    min-height: 100vh;
+    border-radius: 0;
+  }
+
+  .topbar,
+  .upload-panel,
+  .composer {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .bubble {
+    max-width: 94%;
+  }
+}
